@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2blD+4IluhRPBYkjpEugecj+5cSB2pGddKlIG0yitAg=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://bot.pierredegboevi.com; connect-src https://bot.pierredegboevi.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sNJL7TiQ0ssUQU5dBN/w7yU/mp+ptGZDOK8J3kK/KzQ=' 'sha256-2blD+4IluhRPBYkjpEugecj+5cSB2pGddKlIG0yitAg=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://bot.pierredegboevi.com; connect-src https://bot.pierredegboevi.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pierre Kossi DEGBOEVI — Automatisation & applications métier | Togo</title>
@@ -333,6 +333,76 @@ h1,h2,h3,p,a,span{overflow-wrap:break-word}
 @media(prefers-reduced-transparency:reduce){header{background:var(--w);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-contrast:more){header{background:var(--w);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:var(--gt)}}
 @media(max-width:940px){header{top:-53px}html{scroll-padding-top:72px}}
+
+/* ===== 10 animations légères (reprises de produits.pierredegboevi.com) =====
+   Rien de ce qui suit la souris sur téléphone ou tablette (classe « souris » posée par le script),
+   rien qui glisse quand le système demande moins de mouvement. Le menu du téléphone reste identique.
+   Déjà présents plus haut : apparition au défilement (.rv), défilement doux (scroll-behavior). */
+
+/* 5. Menu collant : il reste en haut (déjà le cas) et s'affine dès qu'on descend, sur ordinateur */
+@media(min-width:941px){
+  .bar{transition:padding .3s cubic-bezier(.16,1,.3,1)}
+  .logo{transition:width .3s cubic-bezier(.16,1,.3,1),height .3s cubic-bezier(.16,1,.3,1)}
+  .tete-reduite .bar{padding:5px 0}
+  .tete-reduite .logo{width:36px;height:36px}
+}
+
+/* 7. Menu déroulant : les catégories du catalogue sous « Produits », sur ordinateur seulement.
+      Sur téléphone, la ligne de liens qui défile reste exactement comme avant. */
+.deroule{display:contents}
+.deroule-btn,.deroule-menu{display:none}
+@media(min-width:941px){
+  .deroule{display:inline-flex;align-items:center;position:relative}
+  .deroule>a{padding-right:2px}
+  .deroule-btn{display:grid;place-items:center;width:24px;height:44px;padding:0;border:0;background:none;cursor:pointer;color:var(--mu);border-radius:6px}
+  .deroule-btn:hover{color:var(--gt)}
+  .deroule-btn svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s cubic-bezier(.16,1,.3,1)}
+  .deroule-menu{display:block;position:absolute;top:calc(100% + 6px);left:50%;min-width:190px;padding:8px;z-index:20;
+    background:#FFFDF9;border:1px solid var(--hair);border-radius:12px;box-shadow:var(--sh2);
+    opacity:0;visibility:hidden;transform:translate(-50%,-6px);transition:opacity .2s,transform .25s cubic-bezier(.16,1,.3,1),visibility 0s .25s}
+  .deroule-menu::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px} /* pont invisible entre le lien et la liste */
+  nav .deroule-menu a{display:flex;width:100%;min-height:40px;padding:0 12px;border-radius:8px;color:var(--ink);font-weight:500}
+  nav .deroule-menu a:hover,nav .deroule-menu a:focus-visible{background:#F3E9DA;color:var(--pd)}
+  .deroule.ouvert .deroule-menu{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .2s,transform .25s cubic-bezier(.16,1,.3,1),visibility 0s}
+  .deroule.ouvert .deroule-btn svg{transform:rotate(180deg)}
+}
+@media(min-width:941px) and (hover:hover){
+  .deroule:hover .deroule-menu{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .2s,transform .25s cubic-bezier(.16,1,.3,1),visibility 0s}
+  .deroule:hover .deroule-btn svg{transform:rotate(180deg)}
+}
+
+/* 6. Retour au toucher : liens et boutons s'enfoncent un peu à l'appui (utile aussi sur téléphone) */
+@media(prefers-reduced-motion:no-preference){
+  nav a,.lang a,.contact .l a,.remonter,.deroule-btn{transition:color .2s,background .2s,border-color .2s,scale .12s}
+  nav a:active,.lang a:active,.contact .l a:active,.remonter:active,.deroule-btn:active{scale:.95}
+}
+
+/* 2 et 3. Lumière qui suit la souris + carte inclinée (ordinateur uniquement, cartes marquées par le script) */
+.souris .eclaire{position:relative}
+.souris .eclaire.incline{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-3px);transition:box-shadow .2s,border-color .2s,transform .12s linear}
+.souris .eclaire::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;opacity:0;transition:opacity .3s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(194,155,82,.16),transparent 60%)}
+.souris .eclaire:hover::after{opacity:1}
+
+/* 1. Bouton magnétique : le déplacement passe par « translate », sans toucher au survol existant */
+.souris .btn,.souris nav a.nc,.souris .remonter{transition:transform .2s,box-shadow .2s,background .2s,color .2s,scale .12s,translate .25s cubic-bezier(.16,1,.3,1)}
+
+/* 8. Curseur personnalisé : un anneau doré qui suit la flèche (la flèche normale reste) */
+.curseur{position:fixed;top:0;left:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--gold);border-radius:50%;
+  pointer-events:none;z-index:65;opacity:0;transition:opacity .2s,width .2s ease-out,height .2s ease-out,margin .2s ease-out,background-color .2s}
+.curseur.vu{opacity:.9}
+.curseur.sur-lien{width:54px;height:54px;margin:-27px 0 0 -27px;background:rgba(194,155,82,.12)}
+
+/* 10. Bouton « haut de page » : dans le coin, visible après un peu de défilement */
+.remonter{position:fixed;right:16px;bottom:16px;z-index:30;width:46px;height:46px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  background:var(--pd);color:var(--gold2);box-shadow:0 6px 18px rgba(36,26,43,.3);
+  opacity:0;visibility:hidden;translate:0 10px;transition:opacity .25s,translate .3s ease-out,visibility 0s .3s,background .15s,scale .12s}
+.remonter.vu{opacity:1;visibility:visible;translate:0 0;transition:opacity .25s,translate .3s ease-out,visibility 0s,background .15s,scale .12s}
+.remonter:hover{background:var(--p)}
+.remonter:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.remonter svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+@media(prefers-reduced-motion:reduce){.curseur{display:none}.remonter{translate:none}}
 </style>
 </head>
 <body id="top">
@@ -348,7 +418,7 @@ h1,h2,h3,p,a,span{overflow-wrap:break-word}
 <a href="#projets" data-en="Projects">Réalisations</a>
 <a href="#parcours" data-en="Experience">Parcours</a>
 <a href="#competences" data-en="Skills">Compétences</a>
-<a href="https://produits.pierredegboevi.com" target="_blank" rel="noopener" data-en="Products">Produits</a>
+<span class="deroule"><a href="https://produits.pierredegboevi.com" target="_blank" rel="noopener" data-en="Products">Produits</a><button class="deroule-btn" type="button" aria-expanded="false" aria-controls="menu-cats" aria-label="Catégories de produits" data-en-label="Product categories"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button><span class="deroule-menu" id="menu-cats"><a href="https://produits.pierredegboevi.com/produits.html#cat-logiciel" target="_blank" rel="noopener" data-en="Software">Logiciels</a><a href="https://produits.pierredegboevi.com/produits.html#cat-service" target="_blank" rel="noopener" data-en="Services">Services</a><a href="https://produits.pierredegboevi.com/produits.html#cat-guide" target="_blank" rel="noopener" data-en="Guides">Guides</a><a href="https://produits.pierredegboevi.com/produits.html#cat-formation" target="_blank" rel="noopener" data-en="Training">Formations</a></span></span>
 <a class="nc" href="#contact">Contact</a>
 </nav>
 <div class="lang" role="group" aria-label="Langue" data-en-label="Language"><a class="on" href="/" hreflang="fr" lang="fr" aria-label="Français" aria-current="true">FR</a><a href="/en/" hreflang="en" lang="en" aria-label="English">EN</a></div>
@@ -518,6 +588,7 @@ h1,h2,h3,p,a,span{overflow-wrap:break-word}
 </main>
 
 <footer><div class="wrap"><span data-en="© 2026 DEKOPI GOLD · pierredegboevi.com · Made in Togo">© 2026 DEKOPI GOLD · pierredegboevi.com · Fait depuis le Togo</span><br><a class="legal" href="/mentions-legales.html" data-href-en="/en/legal-notice.html" data-en="Legal notice and privacy">Mentions légales et confidentialité</a></div></footer>
+<button class="remonter" id="remonter" type="button" aria-label="Revenir en haut de la page" data-en-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
 <script>
 (function(){
@@ -596,6 +667,98 @@ h1,h2,h3,p,a,span{overflow-wrap:break-word}
       live.hidden=false;document.getElementById('live-title').hidden=false;
     }).catch(function(){});
   }
+})();
+</script>
+<script>
+/* 10 animations légères (reprises de produits.pierredegboevi.com).
+   Partout : menu collant qui s'affine, menu déroulant des catégories, bouton « haut de page ».
+   Seulement avec une souris : bouton magnétique, lumière qui suit la souris, carte inclinée, curseur personnalisé.
+   Rien de tout ça quand le système demande moins de mouvement. */
+(function(){
+  var racine=document.documentElement;
+  var mouvement=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var souris=mouvement&&window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+  /* 10. Haut de page */
+  var haut=document.getElementById('remonter');
+  haut.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:mouvement?'smooth':'auto'});
+    document.querySelector('.brand').focus({preventScroll:true});
+  });
+
+  /* 5 et 10 : un seul écouteur de défilement, calculé une fois par image */
+  var attente=false;
+  function surDefilement(){
+    attente=false;
+    var y=window.scrollY||0;
+    racine.classList.toggle('tete-reduite',y>40);
+    haut.classList.toggle('vu',y>window.innerHeight*1.2);
+  }
+  window.addEventListener('scroll',function(){if(!attente){attente=true;requestAnimationFrame(surDefilement)}},{passive:true});
+  surDefilement();
+
+  /* 7. Menu déroulant : clic sur la flèche, Échap pour fermer */
+  var deroule=document.querySelector('.deroule');
+  if(deroule){
+    var btn=deroule.querySelector('.deroule-btn');
+    function fermer(){deroule.classList.remove('ouvert');btn.setAttribute('aria-expanded','false')}
+    btn.addEventListener('click',function(){
+      var ouvert=!deroule.classList.contains('ouvert');
+      deroule.classList.toggle('ouvert',ouvert);btn.setAttribute('aria-expanded',String(ouvert));
+    });
+    document.addEventListener('click',function(e){if(!deroule.contains(e.target))fermer()});
+    deroule.addEventListener('keydown',function(e){if(e.key==='Escape'){fermer();btn.focus()}});
+  }
+
+  if(!souris)return;
+  racine.classList.add('souris');
+
+  /* 2 et 3. Lumière qui suit la souris + carte qui s'incline (6° au plus, 2° pour une carte très large) */
+  document.querySelectorAll('main .card').forEach(function(c){
+    c.classList.add('eclaire');
+    c.addEventListener('pointermove',function(e){
+      var r=c.getBoundingClientRect(),max=r.width>600?2:6;
+      var x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      c.style.setProperty('--mx',(x*100).toFixed(1)+'%');
+      c.style.setProperty('--my',(y*100).toFixed(1)+'%');
+      c.style.setProperty('--ry',((x-.5)*2*max).toFixed(2)+'deg');
+      c.style.setProperty('--rx',((.5-y)*2*max).toFixed(2)+'deg');
+      c.classList.add('incline');
+    });
+    c.addEventListener('pointerleave',function(){
+      c.classList.remove('incline');c.style.removeProperty('--rx');c.style.removeProperty('--ry');
+    });
+  });
+
+  /* 1. Bouton magnétique : attiré vers la souris (8 px au plus) */
+  document.querySelectorAll('.btn, nav a.nc, .remonter').forEach(function(b){
+    b.addEventListener('pointermove',function(e){
+      var r=b.getBoundingClientRect();
+      var dx=(e.clientX-r.left-r.width/2)/(r.width/2),dy=(e.clientY-r.top-r.height/2)/(r.height/2);
+      b.style.translate=(dx*8).toFixed(1)+'px '+(dy*6).toFixed(1)+'px';
+    });
+    b.addEventListener('pointerleave',function(){b.style.translate=''});
+  });
+
+  /* 8. Curseur personnalisé : un anneau qui suit la flèche avec un léger retard, et grossit sur les liens */
+  var anneau=document.createElement('div');
+  anneau.className='curseur';anneau.setAttribute('aria-hidden','true');
+  document.body.appendChild(anneau);
+  var cx=-100,cy=-100,ax=-100,ay=-100,boucle=0;
+  function suivre(){
+    ax+=(cx-ax)*.22;ay+=(cy-ay)*.22;
+    anneau.style.transform='translate('+ax.toFixed(1)+'px,'+ay.toFixed(1)+'px)';
+    /* la boucle s'arrête dès que l'anneau a rattrapé la souris : rien ne tourne au repos */
+    boucle=(Math.abs(cx-ax)>.3||Math.abs(cy-ay)>.3)?requestAnimationFrame(suivre):0;
+  }
+  document.addEventListener('pointermove',function(e){
+    if(e.pointerType!=='mouse')return;
+    if(!anneau.classList.contains('vu')){ax=e.clientX;ay=e.clientY;anneau.classList.add('vu')}
+    cx=e.clientX;cy=e.clientY;
+    anneau.classList.toggle('sur-lien',!!e.target.closest('a, button, [role=button]'));
+    if(!boucle)boucle=requestAnimationFrame(suivre);
+  },{passive:true});
+  racine.addEventListener('pointerleave',function(){anneau.classList.remove('vu')});
 })();
 </script>
 </body>
