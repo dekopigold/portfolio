@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site en maintenance — Pierre Kossi DEGBOEVI</title>
+<meta name="description" content="Le site de Pierre Kossi DEGBOEVI revient dans quelques minutes. Vous pouvez le joindre sur WhatsApp ou par e-mail.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3A2554">
+<link rel="icon" type="image/png" href="{{LOGO}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5EDE3;--w:#FBF7F2;--bd:#E3D5C4;--tx:#2E2430;--mu:#5E5168;--p:#6B4E7C;--pd:#44314F;--gold:#C29B52;--gold2:#E6CF9A;--gt:#7D5F22;--hair:rgba(194,155,82,.4);--ser:"Cormorant Garamond",Georgia,"Times New Roman",serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.7;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+h1,h2{text-wrap:balance}p{text-wrap:pretty}
+:focus-visible{outline:3px solid #F3E6C8;outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{background:var(--w);border-bottom:1px solid var(--gold)}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 0;font-family:var(--ser);font-size:1.25rem;font-weight:700;color:var(--pd)}
+.logo{width:44px;height:44px;border-radius:50%;background:#fff;border:1.5px solid var(--gold);display:block;object-fit:cover}
+main{flex:1;display:flex;flex-direction:column}
+.hero{flex:1;position:relative;overflow:hidden;color:#fff;padding:72px 0 88px;background:radial-gradient(900px 520px at 88% -8%,rgba(194,155,82,.26),transparent 62%),linear-gradient(125deg,#3A2554 0%,#5A3470 45%,#8A3F63 100%)}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--hair);background:rgba(194,155,82,.08);color:var(--gold2);padding:7px 16px;border-radius:99px;font-size:.75rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;margin-bottom:24px}
+.tag:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+h1{font-family:var(--ser);font-size:clamp(2.25rem,5.2vw,3.75rem);line-height:1.04;font-weight:500;letter-spacing:-.012em;margin-bottom:20px}
+h1 em{font-style:italic;color:var(--gold2)}
+.hero p{font-size:1.125rem;opacity:.9;max-width:520px;margin-bottom:30px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:14px 26px;border-radius:6px;font-size:.8125rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;border:1.5px solid transparent;transition:transform .2s,box-shadow .2s,background .2s}
+.b1{background:linear-gradient(180deg,#DDBB78,#BC9248);color:#2A1D33;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 12px 26px -12px rgba(194,155,82,.8)}
+.b1:hover{background:linear-gradient(180deg,#E6C98C,#C79C52)}
+.b2{border-color:rgba(230,207,154,.55);color:var(--gold2)}
+.b2:hover{background:rgba(255,255,255,.08)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(0,0,0,.4)}
+.mail{margin-top:18px;font-size:.9375rem;opacity:.85}
+.mail a{text-decoration:underline;text-underline-offset:3px}
+.sheet{background:#FFFDF9;color:var(--tx);border:1px solid var(--hair);border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -28px rgba(0,0,0,.55);font-size:.875rem}
+.fx{display:flex;align-items:stretch;border-bottom:1px solid var(--bd);background:var(--w)}
+.fx .ref{padding:10px 14px;border-right:1px solid var(--bd);font-weight:700;color:var(--mu);min-width:64px;text-align:center}
+.fx .f{padding:10px 14px;font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.8125rem;color:var(--pd);overflow-x:auto;white-space:nowrap}
+.fx .f i{font-style:normal;color:var(--mu)}
+.grid{display:grid;grid-template-columns:40px repeat(3,1fr)}
+.grid span{border-right:1px solid #EFE5D8;border-bottom:1px solid #EFE5D8;padding:8px 10px;min-height:38px}
+.grid .h{background:#F3EBE0;color:var(--mu);font-weight:600;text-align:center;font-size:.75rem}
+.grid .run{position:relative;outline:2px solid var(--gold);outline-offset:-2px;background:#FFF6E3;font-weight:700;color:#8A3F63;font-family:ui-monospace,"Cascadia Mono",Consolas,monospace}
+.grid .run:after{content:"";position:absolute;right:-4px;bottom:-4px;width:7px;height:7px;background:var(--gold);border:1.5px solid #FFFDF9}
+.load{padding:18px 14px 22px;border-top:1px solid var(--bd)}
+.load small{display:block;color:var(--mu);font-size:.8125rem;margin-bottom:10px}
+.track{height:8px;border-radius:99px;background:#F0E6D9;overflow:hidden}
+.track i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,#BC9248,#E6CF9A);animation:slide 1.8s ease-in-out infinite}
+@keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+.en{background:var(--w);color:var(--mu);font-size:.9375rem;padding:22px 0;border-top:1px solid var(--bd)}
+.en a{color:var(--pd);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+footer{background:#1F1526;color:#BDAEC0;border-top:1px solid var(--hair);padding:24px 0;font-size:.8125rem;text-align:center;letter-spacing:.02em}
+@media(max-width:800px){.hero{padding:48px 0 60px}.hero .wrap{grid-template-columns:1fr;gap:36px}}
+@media(max-width:560px){.acts .btn{flex:1 1 100%;justify-content:center}.grid{grid-template-columns:32px repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><img class="logo" src="{{LOGO}}" alt="" width="44" height="44"><span>Pierre Kossi DEGBOEVI</span></div></header>
+<main>
+<div class="hero"><div class="wrap">
+<div>
+<span class="tag">Maintenance en cours</span>
+<h1>Le site fait une <em>courte pause</em>.</h1>
+<p>Mon hébergeur rencontre un souci passager. Le site revient dans quelques minutes, et je reste joignable en attendant.</p>
+<div class="acts">
+<a class="btn b1" href="https://wa.me/22891512041?text=Bonjour%20Pierre%2C%20votre%20site%20est%20en%20maintenance%2C%20je%20vous%20%C3%A9cris%20ici." target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+<a class="btn b2" href="">Réessayer</a>
+</div>
+<p class="mail">Ou par e-mail : <a href="mailto:pierredegboevi@gmail.com">pierredegboevi@gmail.com</a></p>
+</div>
+<div class="sheet" role="img" aria-label="Illustration : une cellule de tableur en cours de recalcul">
+<div class="fx" aria-hidden="true"><span class="ref">B2</span><span class="f">=SIERREUR(<i>Site</i>; <i>"Retour dans quelques minutes"</i>)</span></div>
+<div class="grid" aria-hidden="true">
+<span class="h"></span><span class="h">A</span><span class="h">B</span><span class="h">C</span>
+<span class="h">1</span><span>Accueil</span><span>Services</span><span>Contact</span>
+<span class="h">2</span><span>Réalisations</span><span class="run">Calcul…</span><span>Parcours</span>
+<span class="h">3</span><span></span><span></span><span></span>
+</div>
+<div class="load" aria-hidden="true"><small>Recalcul en cours, merci de votre patience.</small><div class="track"><i></i></div></div>
+</div>
+</div></div>
+<p class="en" lang="en"><span class="wrap" style="display:block">The site is down for a few minutes. You can reach me on <a href="https://wa.me/22891512041" target="_blank" rel="noopener">WhatsApp</a> or at <a href="mailto:pierredegboevi@gmail.com">pierredegboevi@gmail.com</a>.</span></p>
+</main>
+<footer><div class="wrap">© 2026 DEKOPI GOLD · pierredegboevi.com</div></footer>
+</body>
+</html>
