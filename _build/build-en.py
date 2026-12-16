@@ -86,6 +86,7 @@ ALTS={
 'Capture du site BrendaSTYLE : portrait de Brenda en robe noire dans une arche, titre « La femme qui rayonne » et boutons Voir la collection et Notre histoire':'Screenshot of the BrendaSTYLE website: portrait of Brenda in a black dress under an arch, headline “La femme qui rayonne” and buttons View the collection and Our story',
 'Capture du site Dongshoes : logo Dong, mocassins bicolores en cuir sur du bois, devise « Ambition, excellence, audace » et bouton Commander sur WhatsApp':'Screenshot of the Dongshoes website: Dong logo, two-tone leather loafers on wood, motto “Ambition, excellence, audace” and an Order on WhatsApp button',
 'Capture du site JonasClean':'Screenshot of the JonasClean website',
+'Capture du site Miabé Batik : menu flottant, titre « Le batik qui nous ressemble. » sur un tissu batik brun et beige, et bouton Commander sur WhatsApp':'Screenshot of the Miabé Batik website: floating menu, headline “Le batik qui nous ressemble.” over a brown and beige batik fabric, and an Order on WhatsApp button',
 'Tableau de bord de WOE CS : ventes du jour, crédits clients, stock et dernières ventes':'WOE CS dashboard: daily sales, customer credit, stock and latest sales',
 'Tableau de bord de Lotus QS : ventes du jour, argent encaissé, crédits clients et alerte de stock bas':'Lotus QS dashboard: daily sales, cash collected, customer credit and low-stock alert',
 'Trois écrans d’ASSIMETO : liste de courses, plats réalisables et fiche recette':'Three ASSIMETO screens: shopping list, dishes you can cook and recipe card',

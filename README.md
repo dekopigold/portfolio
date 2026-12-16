@@ -7,7 +7,7 @@ Site personnel : automatisation Excel/VBA, applications métier .NET/Blazor et a
 ## Contenu
 
 - Présentation et services
-- Réalisations clients : Élixir du Terroir, BrendaSTYLE, JonasClean
+- Réalisations clients : Miabé Batik, Élixir du Terroir, BrendaSTYLE, Dongshoes, JonasClean
 - Applications métier : CimentStock, ASSIMETO
 - Contact
 
